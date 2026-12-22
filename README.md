@@ -2,34 +2,34 @@
 
 
 
-aplicativo desenvolvido por estudantes como parte de um projeto acadêmico, afim de melhorar e aplicar seus conhecimentos de desenvolvimento de software
-sistema que realiza reservas entre 2 laboratórios, na qual você pode escolher o horário demarcado entre 19:00 ás 21:30
+Application developed by students as part of an academic project, in order to improve and apply their software development knowledge.
+System that handles reservations for 2 laboratories, where you can choose a scheduled time between 19:00 and 21:30.
 
-Este é um aplicativo de gerenciamento de reservas de laboratórios, permitindo que usuários se cadastrem, façam login e gerenciem suas reservas em um banco de dados local. O sistema oferece funcionalidade para escolher entre dois laboratórios (Laboratório A e Laboratório B) e inclui permissões diferenciadas para usuários e administradores.
+This is a laboratory reservation management application that allows users to register, log in, and manage their reservations in a local database. The system provides the ability to choose between two laboratories (Laboratório A and Laboratório B) and includes differentiated permissions for users and administrators.
 
-Funcionalidades:
+Features:
 
-Cadastro de Usuários: Permite que novos usuários se cadastrem como Funcionários ou Administradores.
-Login: Usuários podem fazer login para acessar suas contas.
-Reservas: Usuários podem reservar laboratórios, visualizando suas reservas atuais.
-Visualização e Exclusão de Reservas: Usuários podem visualizar suas reservas e excluí-las quando necessário.
-Regras de Agendamento:
+User Registration: Allows new users to register as Employees or Administrators.
+Login: Users can log in to access their accounts.
+Reservations: Users can reserve laboratories and view their current reservations.
+Viewing and Deleting Reservations: Users can view their reservations and delete them when needed.
+Scheduling Rules:
 
-Não é permitido reservar o mesmo laboratório no mesmo dia.
-Um laboratório só pode ser reservado novamente após um intervalo de 15 dias.
-Funcionário (Usuário):
+The same laboratory cannot be reserved on the same day.
+A laboratory can only be reserved again after an interval of 15 days.
+Employee (User):
 
-Pode agendar reservas nos laboratórios.
-Tem acesso limitado às suas próprias reservas.
-Administrador:
+Can schedule laboratory reservations.
+Has limited access to their own reservations.
+Administrator:
 
-Pode visualizar todas as reservas feitas por todos os usuários.
-Tem a capacidade de excluir reservas de qualquer usuário.
-Instruções para conectar ao banco de dados:
+Can view all reservations made by all users.
+Has the ability to delete any user's reservations.
+Instructions for connecting to the database:
 
-Tenha o XAMPP instalado na sua máquina e inicialize os serviços 'Apache' e 'MySQL'.
-Abra o painel phpMyAdmin atráves do XAMPP clicando em 'Admin' na fileira do MySQL e crie um banco de dados chamado 'x5'.
-No banco de dados clique na aba 'SQL' e execute o comando abaixo:
+Have XAMPP installed on your machine and start the 'Apache' and 'MySQL' services.
+Open the phpMyAdmin panel through XAMPP by clicking 'Admin' on the MySQL row, and create a database named 'x5'.
+In the database, click the 'SQL' tab and run the command below:
 CREATE TABLE Usuarios ( id_usuario INT AUTO_INCREMENT PRIMARY KEY, nome VARCHAR(100) NOT NULL, email VARCHAR(100) NOT NULL UNIQUE, senha VARCHAR(255) NOT NULL, tipo ENUM('admin', 'usuario') NOT NULL, usuario_name VARCHAR(50) NOT NULL );
 
 -- Tabela de Laboratórios CREATE TABLE Laboratorio ( id_laboratorio INT AUTO_INCREMENT PRIMARY KEY, nome VARCHAR(100) NOT NULL, descricao TEXT, localizacao VARCHAR(100) NOT NULL );
@@ -38,8 +38,8 @@ CREATE TABLE Usuarios ( id_usuario INT AUTO_INCREMENT PRIMARY KEY, nome VARCHAR(
 
 -- Tabela de Disponibilidades CREATE TABLE Disponibilidades ( id_disponibilidade INT AUTO_INCREMENT PRIMARY KEY, id_laboratorio INT NOT NULL, data DATE NOT NULL, hora_inicio TIME NOT NULL, hora_fim TIME NOT NULL, nome varchar(30) NOT NULL, numero_paciente varchar(30) NOT NULL, FOREIGN KEY (id_laboratorio) REFERENCES Laboratorio(id_laboratorio) ON DELETE CASCADE );
 
-Em seguida clique em 'Executar' e execute outro comando:
+Then click 'Go' and run another command:
 INSERT INTO laboratorio (id_laboratorio, nome) VALUES (1, 'Laboratório A'), (2, 'Laboratório B');
 
-Certifique-se que o XAMPP esteja rodando em segundo plano. O aplicativo está pronto para uso.
-Aplicativo desenvolvido em Python e banco de dados em MySQL, utilizando o painel do phpMyAdmin
+Make sure XAMPP is running in the background. The application is ready to use.
+Application developed in Python with a MySQL database, using the phpMyAdmin panel.
